@@ -4,16 +4,8 @@
   <meta charset="UTF-8" data-page-node-id="BJOlSY7e0e1GSHi9yONpom" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" data-page-node-id="TX1k0Q0JuHApas7srJRqAa" />
   <title>Merry Christmas · 星钻圣诞树</title>
-  <link rel="stylesheet" href="./style.css" data-page-node-id="m6SDUu8M3rjfRJ21P7RAnF" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three/three.module.js",
-        "three/addons/": "./vendor/three/examples/jsm/",
-        "@mediapipe/tasks-vision": "./vendor/mediapipe/vision_bundle.mjs"
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="./style.css" />
+  
 </head>
 <body data-page-node-id="2EBlF9YWEKcNaOQuxGYYLu">
   <div id="canvas-container" aria-label="3D 星钻圣诞树画布" data-page-node-id="AA5W62B8lUPwJcmzh0bfr7"></div>
@@ -132,7 +124,7 @@
             <img class="window-blur-bg" id="polaroidBgImg" alt="" aria-hidden="true" data-page-node-id="jPn7yT7DVx9KSDDDHXAiTW" />
             <img class="window-photo" id="polaroidImg" alt="回忆照片" data-page-node-id="nnFkxT7UmKcjFfjDrB3McG" />
           </div>
-          <img class="diamond-frame-png" src="./assets/diamond-frame.png" alt="" aria-hidden="true" data-page-node-id="xtmS337NIE5wi6KzOQXQdE" />
+          <img class="diamond-frame-png" src="./assets/img_01.png" alt="" aria-hidden="true" data-page-node-id="xtmS337NIE5wi6KzOQXQdE" />
           <span class="frame-glint g-crown" aria-hidden="true" data-page-node-id="K1ISpakFF77DkWNTUk3PRb"></span>
           <span class="frame-glint g-tl" aria-hidden="true" data-page-node-id="PttyCu3zE1ByIacTKfwU7d"></span>
           <span class="frame-glint g-r" aria-hidden="true" data-page-node-id="9nKAvchy2XvHODZXMNRzkX"></span>
@@ -141,7 +133,7 @@
         <!-- 背面：满钻雪花相框 + 小猫咪手绘奶油便签纸（自适应内窗，随时敲字自动保存） -->
         <div class="polaroid-face polaroid-back" data-page-node-id="NoI3jhZ6nFUA4VUzMAH8pH">
           <div class="frame-window back-paper" data-page-node-id="v0T09odgHC11GEvvT4SrUw">
-            <img class="note-paper-bg" src="./assets/note-paper.png" alt="" aria-hidden="true" data-page-node-id="4rPBhlej4FS26eQQ4M7kt2" />
+            <img class="note-paper-bg" src="./assets/img_02.png" alt="" aria-hidden="true" data-page-node-id="4rPBhlej4FS26eQQ4M7kt2" />
             <div class="note-content" data-page-node-id="nVeqQSnHp863Rvnc2JgFPR">
               <div class="back-head" data-page-node-id="JyzVFWpBCQ8DXcoj3CRiV7">
                 <span id="polaroidBackTitle" data-page-node-id="R6iIKaJX9NLF5jY5R3EeXK">✦ 回忆 #1 手记</span>
@@ -153,7 +145,7 @@
               </div>
             </div>
           </div>
-          <img class="diamond-frame-png" src="./assets/diamond-frame.png" alt="" aria-hidden="true" data-page-node-id="nTsWShZ6DrSWMMDp1tnTyW" />
+          <img class="diamond-frame-png" src="./assets/img_01.png" alt="" aria-hidden="true" data-page-node-id="nTsWShZ6DrSWMMDp1tnTyW" />
         </div>
       </div>
 
@@ -173,56 +165,57 @@
   </div>
 
   <div class="toast" id="toast" data-page-node-id="EwioxHMqH2w004wm49avSM"></div>
-  <script type="module" src="./js/interact.js"></script>
+  <script src="./app.js"></script>
 
-  <!-- 背景音乐：许嵩 - 天龙八部之宿敌 -->
-  <audio id="__xingzuan_bgm" src="./bgm.mp3" loop preload="auto"></audio>
-  <button id="__xingzuan_bgm_btn" type="button" aria-label="背景音乐开关" title="背景音乐开关" style="position:fixed;right:14px;bottom:14px;z-index:2147483647;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.42);color:#fff;font-size:20px;line-height:40px;text-align:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none;touch-action:manipulation;">&#9834;</button>
-  <script>
-  (function(){
-    var a = document.getElementById('__xingzuan_bgm');
-    var b = document.getElementById('__xingzuan_bgm_btn');
-    if(!a || !b) return;
-    a.volume = 0.6;
-    var wantPlay = true;
-    function updateBtn(){
-      var on = wantPlay && !a.paused;
-      b.innerHTML = on ? '&#9834;' : '&#10005;';
-      b.style.opacity = on ? '1' : '.65';
-    }
-    function play(){
-      if(!wantPlay) return;
-      var p;
-      try { p = a.play(); } catch(e){ updateBtn(); return; }
-      if(p && typeof p.then === 'function'){ p.then(updateBtn).catch(updateBtn); }
-      else { updateBtn(); }
-    }
-    function unlock(){ if(wantPlay && a.paused) play(); }
-    ['touchstart','pointerdown','click','keydown'].forEach(function(ev){
-      document.addEventListener(ev, unlock, {passive:true});
-    });
-    function wxReady(){ play(); }
-    if(window.WeixinJSBridge){ WeixinJSBridge.invoke('getNetworkType', {}, wxReady); }
-    else { document.addEventListener('WeixinJSBridgeReady', wxReady, false); }
-    window.addEventListener('load', play, {once:true});
-    play();
-    ['touchstart','pointerdown'].forEach(function(ev){
-      b.addEventListener(ev, function(e){ e.stopPropagation(); }, {passive:true});
-    });
-    b.addEventListener('click', function(e){
-      e.stopPropagation();
-      if(wantPlay && !a.paused){ wantPlay = false; a.pause(); }
-      else { wantPlay = true; play(); }
-      updateBtn();
-    }, false);
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden){ if(!a.paused) a.pause(); }
-      else if(wantPlay){ play(); }
-    }, false);
-    a.addEventListener('play', updateBtn, false);
-    a.addEventListener('pause', updateBtn, false);
+<!-- 背景音乐：许嵩 - 天龙八部之宿敌 -->
+<audio id="__xingzuan_bgm" src="bgm.mp3" loop preload="auto"></audio>
+<button id="__xingzuan_bgm_btn" type="button" aria-label="背景音乐开关" title="背景音乐开关" style="position:fixed;right:14px;bottom:14px;z-index:2147483647;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.42);color:#fff;font-size:20px;line-height:40px;text-align:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none;touch-action:manipulation;">&#9834;</button>
+<script>
+(function(){
+  var a = document.getElementById('__xingzuan_bgm');
+  var b = document.getElementById('__xingzuan_bgm_btn');
+  if(!a || !b) return;
+  a.volume = 0.6;
+  var wantPlay = true;
+  function updateBtn(){
+    var on = wantPlay && !a.paused;
+    b.innerHTML = on ? '&#9834;' : '&#10005;';
+    b.style.opacity = on ? '1' : '.65';
+  }
+  function play(){
+    if(!wantPlay) return;
+    var p;
+    try { p = a.play(); } catch(e){ updateBtn(); return; }
+    if(p && typeof p.then === 'function'){
+      p.then(updateBtn).catch(updateBtn);
+    } else { updateBtn(); }
+  }
+  function unlock(){ if(wantPlay && a.paused) play(); }
+  ['touchstart','pointerdown','click','keydown'].forEach(function(ev){
+    document.addEventListener(ev, unlock, {passive:true});
+  });
+  function wxReady(){ play(); }
+  if(window.WeixinJSBridge){ WeixinJSBridge.invoke('getNetworkType', {}, wxReady); }
+  else { document.addEventListener('WeixinJSBridgeReady', wxReady, false); }
+  window.addEventListener('load', play, {once:true});
+  play();
+  ['touchstart','pointerdown'].forEach(function(ev){
+    b.addEventListener(ev, function(e){ e.stopPropagation(); }, {passive:true});
+  });
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(wantPlay && !a.paused){ wantPlay = false; a.pause(); }
+    else { wantPlay = true; play(); }
     updateBtn();
-  })();
-  </script>
+  }, false);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ if(!a.paused) a.pause(); }
+    else if(wantPlay){ play(); }
+  }, false);
+  a.addEventListener('play', updateBtn, false);
+  a.addEventListener('pause', updateBtn, false);
+  updateBtn();
+})();
+</script>
 </body>
 </html>
